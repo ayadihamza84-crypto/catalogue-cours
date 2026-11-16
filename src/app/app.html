@@ -1,6 +1,16 @@
 <app-en-tete></app-en-tete>
-<app-liste-cours (coursSelectionne)="onSelectionCours($event)"></app-liste-cours>
-<app-details-cours [cours]="coursSelectionne"></app-details-cours>
+
+<nav class="menu">
+  <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+  <a routerLink="/cours" routerLinkActive="actif">Catalogue</a>
+  <a routerLink="/mes-inscriptions" routerLinkActive="actif">Mes inscriptions</a>
+  <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
+</nav>
+
+<main>
+  <router-outlet />
+</main>
+
 @defer (on viewport) {
   <app-pied-page></app-pied-page>
 } @placeholder {
