@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
-import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { EnTete } from './composants/en-tete/en-tete';
 import { PiedPage } from './composants/pied-page/pied-page';
+import { Session } from './services/session';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +10,12 @@ import { PiedPage } from './composants/pied-page/pied-page';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {}
+export class App {
+  session = inject(Session);
+  private router = inject(Router);
+
+  deconnecter() {
+    this.session.deconnecter();
+    this.router.navigateByUrl('/');
+  }
+}
