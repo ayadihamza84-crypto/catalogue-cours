@@ -1,0 +1,10 @@
+import { Pipe, PipeTransform } from '@angular/core';
+import { Cours } from '../composants/liste-cours/liste-cours';
+
+@Pipe({ name: 'triCours' })
+export class TriCours implements PipeTransform {
+  transform(cours: Cours[], sens: 'asc' | 'desc' = 'asc'): Cours[] {
+    const copie = [...cours].sort((a, b) => a.titre.localeCompare(b.titre));
+    return sens === 'desc' ? copie.reverse() : copie;
+  }
+}

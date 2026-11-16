@@ -1,4 +1,10 @@
 <app-en-tete></app-en-tete>
 <app-liste-cours (coursSelectionne)="onSelectionCours($event)"></app-liste-cours>
 <app-details-cours [cours]="coursSelectionne"></app-details-cours>
-<app-pied-page></app-pied-page>
+@defer (on viewport) {
+  <app-pied-page></app-pied-page>
+} @placeholder {
+  <div class="pied-page-placeholder">...</div>
+} @loading {
+  <p>Chargement...</p>
+}
