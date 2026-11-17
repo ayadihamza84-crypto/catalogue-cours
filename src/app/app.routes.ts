@@ -5,12 +5,15 @@ import { Connexion } from './pages/connexion/connexion';
 import { Introuvable } from './pages/introuvable/introuvable';
 import { ListeCours } from './composants/liste-cours/liste-cours';
 import { authGuard } from './guards/auth-guard';
+import { Inscription } from './pages/inscription/inscription';
 
 export const routes: Routes = [
   { path: '', component: Accueil, title: 'Accueil' },
   { path: 'cours', component: ListeCours, title: 'Catalogue' },
   { path: 'cours/:id', component: PageDetail, title: 'Détail du cours' },
   { path: 'connexion', component: Connexion, title: 'Connexion' },
+  { path: 'cours/:id/inscription',component: Inscription, canActivate: [authGuard], title: 'Inscription', },
+  
   {
     path: 'mes-inscriptions',
     loadComponent: () =>
